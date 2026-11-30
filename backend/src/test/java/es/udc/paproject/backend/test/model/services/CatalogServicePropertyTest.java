@@ -1,9 +1,16 @@
 package es.udc.paproject.backend.test.model.services;
 
-
-import org.junit.jupiter.api.DisplayName;
+import es.udc.paproject.backend.model.entities.MovieDao;
+import es.udc.paproject.backend.model.entities.SessionDao;
+import es.udc.paproject.backend.model.exceptions.InvalidDateException;
+import es.udc.paproject.backend.model.services.CatalogServiceImpl;
 import net.jqwik.api.*;
+import net.jqwik.api.lifecycle.BeforeProperty;
 import net.jqwik.time.api.Dates;
+import org.junit.jupiter.api.DisplayName;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 
 import java.time.LocalDate;
 
@@ -11,27 +18,43 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class CatalogServicePropertyTest {
 
+    @Mock
+    private MovieDao movieDao;
+
+    @Mock
+    private SessionDao sessionDao;
+
+    @InjectMocks
+    private CatalogServiceImpl catalogService;
+
+    @BeforeProperty
+    void setUp() {
+        MockitoAnnotations.openMocks(this);
+    }
+
     @Property
-    @DisplayName("Rangos de datas: Se a data de inicio é posterior á de fin debe lanzar IllegalArgumentException")
-    void invalidDateRangesShouldBeRejected(
-            @ForAll("dates") LocalDate startDate,
-            @ForAll("dates") LocalDate endDate) {
+    @DisplayName("Datos Aleatorios: Datas anteriores ao día actual deben lanzar InvalidDateException")
+    void pastDatesShouldBeRejected(@ForAll("pastDates") LocalDate pastDate) {
+        assertThrows(InvalidDateException.class, () -> {
+            catalogService.findNowPlayingMovies(pastDate);
+        });
+    }
 
-        Assume.that(startDate.isAfter(endDate));
-
-        assertThrows(IllegalArgumentException.class, () -> {
-            validateDateRange(startDate, endDate);
+    @Property
+    @DisplayName("Datos Aleatorios: Datas posteriores a 6 días vista deben lanzar InvalidDateException")
+    void tooFarFutureDatesShouldBeRejected(@ForAll("tooFarFutureDates") LocalDate futureDate) {
+        assertThrows(InvalidDateException.class, () -> {
+            catalogService.findNowPlayingMovies(futureDate);
         });
     }
 
     @Provide
-    Arbitrary<LocalDate> dates() {
-        return Dates.dates().between(LocalDate.of(2025, 1, 1), LocalDate.of(2030, 12, 31));
+    Arbitrary<LocalDate> pastDates() {
+        return Dates.dates().between(LocalDate.of(2020, 1, 1), LocalDate.now().minusDays(1));
     }
 
-    private void validateDateRange(LocalDate startDate, LocalDate endDate) {
-        if (startDate.isAfter(endDate)) {
-            throw new IllegalArgumentException("A data de inicio non pode ser posterior á data de fin");
-        }
+    @Provide
+    Arbitrary<LocalDate> tooFarFutureDates() {
+        return Dates.dates().between(LocalDate.now().plusDays(7), LocalDate.of(2030, 12, 31));
     }
 }
