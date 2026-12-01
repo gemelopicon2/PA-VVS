@@ -16,6 +16,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -139,6 +140,39 @@ public class ShoppingServiceTest {
         assertEquals(5, e.getAvailable());
         assertEquals(5, session.getAvailableTickets());
         verify(purchaseDao, never()).save(any());
+
+    }
+
+    @Test
+    public void testBuyTicketsSoldOutSession() {
+
+        Session session = createSession(LocalDateTime.now().plusDays(1), 0);
+
+        when(userDao.findById(1L)).thenReturn(Optional.of(createUser()));
+        when(sessionDao.findById(1L)).thenReturn(Optional.of(session));
+
+        MaxTicketsExceededException e = assertThrows(MaxTicketsExceededException.class,
+            () -> shoppingService.buyTickets(1L, 1L, 1, CREDIT_CARD));
+
+        assertEquals(0, e.getAvailable());
+        assertEquals(0, session.getAvailableTickets());
+        verify(purchaseDao, never()).save(any());
+
+    }
+
+    @Tag("defecto") // Issue #1/#7
+    @Test
+    public void testBuyNegativeTicketsSoldOutSessionThrowsException() {
+
+        Session session = createSession(LocalDateTime.now().plusDays(1), 0);
+
+        when(userDao.findById(1L)).thenReturn(Optional.of(createUser()));
+        when(sessionDao.findById(1L)).thenReturn(Optional.of(session));
+
+        // Con -2 entradas la sesión agotada pasa a tener 2 disponibles
+        assertThrows(IllegalArgumentException.class,
+            () -> shoppingService.buyTickets(1L, 1L, -2, CREDIT_CARD));
+        assertEquals(0, session.getAvailableTickets());
 
     }
 
