@@ -7,7 +7,6 @@ import es.udc.paproject.backend.model.services.CatalogServiceImpl;
 import net.jqwik.api.*;
 import net.jqwik.api.lifecycle.BeforeProperty;
 import net.jqwik.time.api.Dates;
-import org.junit.jupiter.api.DisplayName;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -33,7 +32,7 @@ public class CatalogServicePropertyTest {
     }
 
     @Property
-    @DisplayName("Datos Aleatorios: Datas anteriores ao día actual deben lanzar InvalidDateException")
+    @Label("Datos Aleatorios: Datas anteriores ao día actual deben lanzar InvalidDateException")
     void pastDatesShouldBeRejected(@ForAll("pastDates") LocalDate pastDate) {
         assertThrows(InvalidDateException.class, () -> {
             catalogService.findNowPlayingMovies(pastDate);
@@ -41,7 +40,7 @@ public class CatalogServicePropertyTest {
     }
 
     @Property
-    @DisplayName("Datos Aleatorios: Datas posteriores a 6 días vista deben lanzar InvalidDateException")
+    @Label("Datos Aleatorios: Datas posteriores a 6 días vista deben lanzar InvalidDateException")
     void tooFarFutureDatesShouldBeRejected(@ForAll("tooFarFutureDates") LocalDate futureDate) {
         assertThrows(InvalidDateException.class, () -> {
             catalogService.findNowPlayingMovies(futureDate);

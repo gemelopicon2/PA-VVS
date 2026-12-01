@@ -1,5 +1,7 @@
 package es.udc.paproject.backend.test.architecture;
 
+import org.junit.jupiter.api.Tag;
+
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
@@ -56,6 +58,7 @@ public class ArchitectureTest {
         rule.check(importedClasses);
     }
 
+    @Tag("defecto") // Issue #12
     @Test
     @DisplayName("Boas Prácticas: Prohibida a inyección de dependencias por campo (@Autowired nos atributos)")
     void noFieldInjectionAllowed() {

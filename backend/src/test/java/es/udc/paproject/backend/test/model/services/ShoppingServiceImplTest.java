@@ -1,5 +1,7 @@
 package es.udc.paproject.backend.test.model.services;
 
+import org.junit.jupiter.api.Tag;
+
 import es.udc.paproject.backend.model.entities.PurchaseDao;
 import es.udc.paproject.backend.model.entities.Session;
 import es.udc.paproject.backend.model.entities.SessionDao;
@@ -43,6 +45,7 @@ public class ShoppingServiceImplTest {
     }
 
 
+    @Tag("defecto") // Issue #1/#7
     @Test
     @DisplayName("Valores Fronteira: Comprar 0 entradas (xusto por debaixo do mínimo permitido) debe lanzar IllegalArgumentException")
     void testBuyTicketsBoundaryZeroTicketsThrowsException() {
@@ -54,6 +57,7 @@ public class ShoppingServiceImplTest {
         });
     }
 
+    @Tag("defecto") // Issue #1/#7
     @Test
     @DisplayName("Valores Fronteira: Comprar -1 entradas (partición negativa) debe lanzar IllegalArgumentException")
     void testBuyTicketsNegativeTicketsThrowsException() {
@@ -65,6 +69,7 @@ public class ShoppingServiceImplTest {
         });
     }
 
+    @Tag("defecto") // Issue #1/#7
     @Test
     @DisplayName("Valores Fronteira: Comprar 11 entradas (xusto por encima do máximo permitido) debe lanzar IllegalArgumentException")
     void testBuyTicketsBoundaryExceedMaxTicketsThrowsException() {

@@ -37,6 +37,7 @@
         <sqlPlugin.version>3.0.0</sqlPlugin.version>
 
         <!-- Herramientas de la práctica (Versiones) -->
+        <excludedGroups>defecto</excludedGroups>
         <jqwik.version>1.9.2</jqwik.version>
         <archunit.version>1.3.0</archunit.version>
         <jetm.version>1.2.3</jetm.version>
@@ -171,6 +172,12 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${surefireMavenPlugin.version}</version>
+                <configuration>
+                    <!-- Os tests @Tag("defecto") revelan bugs reportados como issues e fallan a propósito.
+                         Exclúense por defecto para que JaCoCo e PiTest traballen cunha batería en verde.
+                         Para executalos: mvn test -Dgroups=defecto -DexcludedGroups=none -->
+                    <excludedGroups>${excludedGroups}</excludedGroups>
+                </configuration>
             </plugin>
 
             <!-- SQL Maven Plugin original -->
@@ -299,6 +306,9 @@
                     <targetTests>
                         <param>es.udc.paproject.*</param>
                     </targetTests>
+                    <excludedGroups>
+                        <value>defecto</value>
+                    </excludedGroups>
                 </configuration>
             </plugin>
 

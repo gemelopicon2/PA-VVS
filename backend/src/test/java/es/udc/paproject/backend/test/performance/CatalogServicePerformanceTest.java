@@ -1,4 +1,4 @@
-package es.udc.paproject.backend.test.model.services;
+package es.udc.paproject.backend.test.performance;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -55,7 +55,7 @@ public class CatalogServicePerformanceTest {
 
         movieDao.save(movie);
 
-        Long movieId = 1L;
+        Long movieId = movie.getId();
         
         
             //Ejecutamos la operación varias veces para obtener métricas representativas
@@ -66,7 +66,7 @@ public class CatalogServicePerformanceTest {
 
                 try{
                     Movie foundMovie = catalogService.findMovie(movieId);
-                    assertNotNull(movie);
+                    assertNotNull(foundMovie);
 
                 }finally{
                     //Recolectamos las métricas

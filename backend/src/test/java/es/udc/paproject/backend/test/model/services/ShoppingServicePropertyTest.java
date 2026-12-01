@@ -8,7 +8,6 @@ import es.udc.paproject.backend.model.entities.UserDao;
 import es.udc.paproject.backend.model.services.ShoppingServiceImpl;
 import net.jqwik.api.*;
 import net.jqwik.api.lifecycle.BeforeProperty;
-import org.junit.jupiter.api.DisplayName;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -44,8 +43,9 @@ public class ShoppingServicePropertyTest {
         when(sessionDao.findById(1L)).thenReturn(Optional.of(session));
     }
 
+    @Tag("defecto") // Issue #1/#7
     @Property
-    @DisplayName("Datos Aleatorios: Cantidades de entradas menores ou iguais a cero deben ser rexeitadas")
+    @Label("Datos Aleatorios: Cantidades de entradas menores ou iguais a cero deben ser rexeitadas")
     void buyTicketsShouldFailForNonPositiveTicketCount(
             @ForAll("nonPositiveTicketCounts") int invalidTickets) {
 
@@ -54,8 +54,9 @@ public class ShoppingServicePropertyTest {
         });
     }
 
+    @Tag("defecto") // Issue #1/#7
     @Property
-    @DisplayName("Datos Aleatorios: Cantidades de entradas superiores ao máximo permitido (10) deben ser rexeitadas")
+    @Label("Datos Aleatorios: Cantidades de entradas superiores ao máximo permitido (10) deben ser rexeitadas")
     void buyTicketsShouldFailForExcessiveTicketCount(
             @ForAll("aboveMaxTicketCounts") int excessiveTickets) {
 

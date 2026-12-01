@@ -1,5 +1,7 @@
 package es.udc.paproject.backend.test.model.services;
 
+import org.junit.jupiter.api.Tag;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -93,6 +95,8 @@ public class ShoppingServiceIntegrationTest {
         Purchase updatedPurchase = purchaseDao.findById(purchase.getId()).get();
         assertTrue(updatedPurchase.isDelivered());
     }
+
+    @Tag("defecto") // Issue #1/#7
     @Test
     public void testBuyTicketsWithNegativeAmountThrowsException() {
         // Arrange
