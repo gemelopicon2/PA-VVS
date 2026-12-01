@@ -1,0 +1,34 @@
+@startuml estados_session
+!pragma layout smetana
+title Diagrama de estados de Session (ShoppingService / CatalogService)
+hide empty description
+skinparam defaultTextAlignment left
+
+state "ConEntradas" as ConEntradas
+ConEntradas : <b>A > 0 ∧ date > now</b>
+ConEntradas : buyTickets(n) [0 < n < A] / A = A - n  <b>[S1]</b>
+ConEntradas : buyTickets(n) [n > A] / MaxTicketsExceededException  <b>[S3]</b>
+ConEntradas : findSession / devuelve la sesión  <b>[S5]</b>
+ConEntradas : <color:red>buyTickets(n) [n <= 0] / A = A - n  (A aumenta)  <b>[D1] defecto #1/#7</b></color>
+
+state "Agotada" as Agotada
+Agotada : <b>A = 0 ∧ date > now</b>
+Agotada : buyTickets(n) [n > 0] / MaxTicketsExceededException  <b>[S4]</b>
+
+state "Empezada" as Empezada
+Empezada : <b>date <= now</b>
+Empezada : buyTickets(n) / SessionAlreadyStartedException  <b>[S7]</b>
+Empezada : findSession / SessionAlreadyStartedException  <b>[S8]</b>
+
+[*] --> ConEntradas : sesión creada\n(A = capacidad de la sala)
+ConEntradas --> Agotada : buyTickets(n) [n = A]\n/ A = 0  <b>[S2]</b>
+Agotada -[#red,dashed]-> ConEntradas : <color:red>buyTickets(n) [n < 0]</color>\n<color:red>/ A = -n  <b>[D2] defecto #1/#7</b></color>
+ConEntradas --> Empezada : paso del tiempo  <b>[S6]</b>
+Agotada --> Empezada : paso del tiempo  <b>[S6]</b>
+
+note right of Empezada
+  A = entradas disponibles.
+  Ninguna operación modifica
+  ya la sesión.
+end note
+@enduml

@@ -1,0 +1,26 @@
+@startuml estados_purchase
+!pragma layout smetana
+title Diagrama de estados de Purchase (ShoppingService)
+hide empty description
+skinparam defaultTextAlignment left
+
+state NoEntregada : <b>delivered = false</b>
+state NoEntregada : deliverTickets(id, tarjeta) [tarjeta incorrecta]
+state NoEntregada : \t/ IncorrectCreditCardException  <b>[T3]</b>
+state NoEntregada : deliverTickets(id, tarjeta) [sesión empezada]
+state NoEntregada : \t/ SessionAlreadyStartedException  <b>[T4]</b>
+
+state Entregada : <b>delivered = true</b>
+state Entregada : deliverTickets(id, tarjeta)
+state Entregada : \t/ TicketsAlreadyDeliveredException  <b>[T5]</b>
+
+[*] --> NoEntregada : buyTickets(userId, sessionId, n, tarjeta)  <b>[T1]</b>
+NoEntregada --> Entregada : deliverTickets(id, tarjeta)\n[tarjeta correcta ∧ sesión no empezada]\n/ delivered = true  <b>[T2]</b>
+
+note right of NoEntregada
+  Las guardas se evalúan en este orden:
+  1. tarjeta correcta
+  2. sesión no empezada
+  3. no entregada todavía
+end note
+@enduml
